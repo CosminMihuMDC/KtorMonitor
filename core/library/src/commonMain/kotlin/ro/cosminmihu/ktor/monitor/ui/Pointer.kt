@@ -1,5 +1,6 @@
 package ro.cosminmihu.ktor.monitor.ui
 
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
@@ -20,6 +21,7 @@ internal fun Modifier.handCursor(enabled: Boolean = true): Modifier =
  * [IconButton] with a plain tooltip (hover, long-press and keyboard focus) and a hand cursor.
  * Keep the `contentDescription` on the icon: the tooltip never replaces it.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TooltipIconButton(
     tooltip: String,
