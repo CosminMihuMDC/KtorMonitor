@@ -2,6 +2,7 @@ package ro.cosminmihu.ktor.monitor.db
 
 import androidx.room3.Dao
 import androidx.room3.Query
+import androidx.room3.Transaction
 import kotlinx.coroutines.flow.Flow
 
 private const val CALL_COLUMNS =
@@ -13,18 +14,39 @@ private const val CALL_COLUMNS =
 @Dao
 internal interface CallDao {
 
-    @Query(
-        "INSERT INTO call (id, method, url, requestTimestamp, requestHeaders, requestContentType, " +
-            "requestContentLength, requestBody, isRequestBodyTruncated) " +
-            "VALUES (:id, :method, :url, :requestTimestamp, :requestHeaders, :requestContentType, " +
-            ":requestContentLength, :requestBody, :isRequestBodyTruncated) " +
-            "ON CONFLICT(id) DO UPDATE SET method = excluded.method, url = excluded.url, " +
-            "requestTimestamp = excluded.requestTimestamp, requestHeaders = excluded.requestHeaders, " +
-            "requestContentType = excluded.requestContentType, " +
-            "requestContentLength = excluded.requestContentLength, requestBody = excluded.requestBody, " +
-            "isRequestBodyTruncated = excluded.isRequestBodyTruncated"
-    )
+    @Transaction
     suspend fun saveRequest(
+        id: String,
+        method: String,
+        url: String,
+        requestTimestamp: Long,
+        requestHeaders: Map<String, List<String>>,
+        requestContentType: String?,
+        requestContentLength: Long,
+        requestBody: ByteArray?,
+        isRequestBodyTruncated: Boolean,
+    ) {
+        ensureCall(id, requestTimestamp)
+        updateRequest(
+            id = id,
+            method = method,
+            url = url,
+            requestTimestamp = requestTimestamp,
+            requestHeaders = requestHeaders,
+            requestContentType = requestContentType,
+            requestContentLength = requestContentLength,
+            requestBody = requestBody,
+            isRequestBodyTruncated = isRequestBodyTruncated,
+        )
+    }
+
+    @Query(
+        "UPDATE call SET method = :method, url = :url, requestTimestamp = :requestTimestamp, " +
+            "requestHeaders = :requestHeaders, requestContentType = :requestContentType, " +
+            "requestContentLength = :requestContentLength, requestBody = :requestBody, " +
+            "isRequestBodyTruncated = :isRequestBodyTruncated WHERE id = :id"
+    )
+    suspend fun updateRequest(
         id: String,
         method: String,
         url: String,
