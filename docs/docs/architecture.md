@@ -94,13 +94,6 @@ click node_mcpserver "https://github.com/cosminmihumdc/ktormonitor/blob/main/mcp
 click node_platform "https://github.com/cosminmihumdc/ktormonitor/blob/main/core/library/src/androidMain/kotlin/ro/cosminmihu/ktor/monitor/db/DatabaseFactory.kt"
 click node_notifications "https://github.com/cosminmihumdc/ktormonitor/blob/main/core/library/src/androidMain/kotlin/ro/cosminmihu/ktor/monitor/ui/notification/NotificationManager.kt"
 
-classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
-classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
-classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
-classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
-classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
-classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
-classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
 class node_ktor,node_ktorrequest,node_ktorresponse,node_okhttp,node_http4k,node_app toneBlue
 class node_bridge,node_streams,node_dao,node_events,node_database toneAmber
 class node_ui,node_calllist,node_detail,node_formatters,node_exports toneMint
