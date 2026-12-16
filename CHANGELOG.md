@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [1.18.2]
 ### Added
 * Keyboard navigation for the detail screen, hand cursor on clickable elements and tooltip icon buttons.
 
@@ -13,17 +13,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 * Updated dependencies:
   * Compose Multiplatform 1.13.0
   * Compose Material3 1.13.0
-  * Ktor 3.6.1
+  * Ktor 3.6.2
   * OkHttp 5.5.1
   * kotlinx-serialization 1.13.0
   * kotlinx-collections-immutable 0.5.2
   * Navigation3 1.2.0
-  * KSP 2.3.13
-  * Koin plugin 1.2.3
-  * AGP 9.5.2
-  * Dokka 2.3.0
+  * KSP 2.3.14
+  * Koin plugin 1.2.4
+  * AGP 9.5.3
+  * Dokka 2.3.1
   * BuildKonfig 0.24.1
 * Added Kotlin archives publication format.
+
+### Fixed
+* Request capture now works with older Android framework SQLite versions by avoiding UPSERT syntax. [#71](https://github.com/CosminMihuMDC/KtorMonitor/issues/71).
 
 ## [1.18.1]
 ### Added

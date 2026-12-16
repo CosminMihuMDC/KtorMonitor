@@ -4,7 +4,7 @@
 
 **AI Skill (step-by-step integration guide):** [`ai/skill.md`](ai/skill.md)
 
-- **Latest version**: `1.18.1`
+- **Latest version**: `1.18.2`
 - **Group**: `ro.cosminmihu.ktor`
 - **Maven Central**: https://search.maven.org/artifact/ro.cosminmihu.ktor/ktor-monitor-logging
 - **Documentation**: https://cosminmihumdc.github.io/KtorMonitor
@@ -37,7 +37,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             // debug / development
-            implementation("ro.cosminmihu.ktor:ktor-monitor-logging:1.18.1")
+            implementation("ro.cosminmihu.ktor:ktor-monitor-logging:1.18.2")
         }
     }
 }
@@ -49,7 +49,7 @@ kotlin {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("ro.cosminmihu.ktor:ktor-monitor-logging-no-op:1.18.1")
+            implementation("ro.cosminmihu.ktor:ktor-monitor-logging-no-op:1.18.2")
         }
     }
 }
@@ -60,8 +60,8 @@ kotlin {
 ```kotlin
 // build.gradle.kts (app module)
 dependencies {
-    debugImplementation("ro.cosminmihu.ktor:ktor-monitor-logging:1.18.1")
-    releaseImplementation("ro.cosminmihu.ktor:ktor-monitor-logging-no-op:1.18.1")
+    debugImplementation("ro.cosminmihu.ktor:ktor-monitor-logging:1.18.2")
+    releaseImplementation("ro.cosminmihu.ktor:ktor-monitor-logging-no-op:1.18.2")
 }
 ```
 
@@ -71,8 +71,8 @@ dependencies {
 
 ```kotlin
 dependencies {
-    debugImplementation("ro.cosminmihu.ktor:ktor-monitor-okhttp-interceptor:1.18.1")
-    releaseImplementation("ro.cosminmihu.ktor:ktor-monitor-okhttp-interceptor-no-op:1.18.1")
+    debugImplementation("ro.cosminmihu.ktor:ktor-monitor-okhttp-interceptor:1.18.2")
+    releaseImplementation("ro.cosminmihu.ktor:ktor-monitor-okhttp-interceptor-no-op:1.18.2")
 }
 ```
 
@@ -82,8 +82,8 @@ dependencies {
 
 ```kotlin
 dependencies {
-    debugImplementation("ro.cosminmihu.ktor:ktor-monitor-http4k-filter:1.18.1")
-    releaseImplementation("ro.cosminmihu.ktor:ktor-monitor-http4k-filter-no-op:1.18.1")
+    debugImplementation("ro.cosminmihu.ktor:ktor-monitor-http4k-filter:1.18.2")
+    releaseImplementation("ro.cosminmihu.ktor:ktor-monitor-http4k-filter-no-op:1.18.2")
 }
 ```
 
@@ -338,8 +338,8 @@ AI client ──stdio (MCP)──> companion JAR ──WebSocket (127.0.0.1:2991
 ```kotlin
 // build.gradle.kts
 dependencies {
-    debugImplementation("ro.cosminmihu.ktor:ktor-monitor-mcp:1.18.1")
-    releaseImplementation("ro.cosminmihu.ktor:ktor-monitor-mcp-no-op:1.18.1")
+    debugImplementation("ro.cosminmihu.ktor:ktor-monitor-mcp:1.18.2")
+    releaseImplementation("ro.cosminmihu.ktor:ktor-monitor-mcp-no-op:1.18.2")
 }
 ```
 
@@ -359,7 +359,7 @@ Companion fat JAR (Java 11+; version must equal the library version):
 
 ```bash
 mkdir -p ~/.ktor-monitor && curl -L -o ~/.ktor-monitor/ktor-monitor-mcp-companion-all.jar \
-  https://repo1.maven.org/maven2/ro/cosminmihu/ktor/ktor-monitor-mcp-companion/1.18.1/ktor-monitor-mcp-companion-1.18.1-all.jar
+  https://repo1.maven.org/maven2/ro/cosminmihu/ktor/ktor-monitor-mcp-companion/1.18.2/ktor-monitor-mcp-companion-1.18.2-all.jar
 ```
 
 Register it in the AI client's MCP config with an **absolute** JAR path (the client launches it; restart the client afterwards):
