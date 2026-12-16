@@ -348,7 +348,7 @@ ComposeViewport {
 
 ## 🏗️ Architecture
 
-See the [architecture diagram](docs/architecture.md).
+See the [architecture diagram](docs/docs/architecture.md).
 
 ## ✍️ Feedback
 
