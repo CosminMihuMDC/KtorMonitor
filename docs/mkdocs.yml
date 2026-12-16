@@ -67,6 +67,10 @@ nav:
   - 'API ⏏': api/
   - 'Contributing': contributing.md
 
+plugins:
+  - search
+  - mermaid2
+
 markdown_extensions:
   - admonition
   - footnotes
@@ -80,10 +84,6 @@ markdown_extensions:
       custom_fences:
         - name: mermaid
           class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+          format: !!python/name:mermaid2.fence_mermaid_custom
   - pymdownx.tabbed:
       alternate_style: true
-
-extra_javascript:
-  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
-  - javascripts/mermaid-init.js
