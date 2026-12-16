@@ -9,8 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 * UI state now persists across configuration changes using `rememberSaveable`.
+* Android modules now compile against SDK 37.2 (`compileSdk` minor version).
 * Updated dependencies:
-  * Compose Multiplatform 1.12.2
+  * Compose Multiplatform 1.13.0
+  * Compose Material3 1.13.0
   * Ktor 3.6.1
   * OkHttp 5.5.1
   * kotlinx-serialization 1.13.0

@@ -10,7 +10,11 @@ group = "ro.cosminmihu.ktor.sample.shared"
 kotlin {
     android {
         namespace = "ro.cosminmihu.ktor.monitor.sample.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
 
