@@ -1,13 +1,3 @@
-## 🤖 AI Skill
-
-KtorMonitor provides an AI Skill (for Copilot, Claude, Cursor, ChatGPT and others), available at [SKILL.md](https://github.com/CosminMihuMDC/KtorMonitor/blob/main/.agents/skills/ktormonitor/SKILL.md).
-
-Install it using [skills.sh](https://www.skills.sh/):
-
-```bash
-npx skills add CosminMihuMDC/KtorMonitor --skill ktormonitor
-```
-
 ## ✍️ Feedback
 
 Found a bug or have a feature request? [File an issue](https://github.com/CosminMihuMDC/KtorMonitor/issues/new).
