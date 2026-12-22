@@ -13,7 +13,7 @@ Operational guide for AI coding agents (and new contributors) working in this re
 Multiplatform UI for inspecting requests and responses.
 
 - **Targets:** Android, iOS (arm64 / simulator arm64), Desktop JVM (Windows / macOS / Linux), JS (browser), Wasm/JS (browser).
-- **Tech stack:** Kotlin **2.4.21**, Compose Multiplatform **1.13.0**, Ktor **3.6.1**, OkHttp **5.5.1**, http4k **6.61.0.0**, Room 3 **3.0.3** (`androidx.room3`, SQLite-bundled/framework drivers, SQLite WASM worker on web), Koin **4.2.2**, Coil **3.6.3**, kotlinx.atomicfu, kotlinx.coroutines, kotlinx.datetime, kotlinx.serialization.
+- **Tech stack:** Kotlin **2.5.0**, Compose Multiplatform **1.13.0**, Ktor **3.6.3**, OkHttp **5.5.1**, http4k **6.61.0.0**, Room 3 **3.0.3** (`androidx.room3`, SQLite-bundled/framework drivers, SQLite WASM worker on web), Koin **4.2.2**, Coil **3.7.0**, kotlinx.atomicfu, kotlinx.coroutines, kotlinx.datetime, kotlinx.serialization.
 - **Group / artifacts** (group `ro.cosminmihu.ktor`):
   - `ktor-monitor-core`            — shared core (UI + storage)
   - `ktor-monitor-core-no-op`      — ABI-equivalent no-op
@@ -137,6 +137,7 @@ CI workflows live in [`.github/workflows/`](.github/workflows): `build.yml` (PR/
 - When adding strings, add them to `core/library/src/commonMain/composeResources/values/strings.xml` (and translations if present); the generated accessor is `Res.string.<key>`.
 - When adding a new ContentType or formatter, update [`ContentType.kt`](core/library/src/commonMain/kotlin/ro/cosminmihu/ktor/monitor/domain/model/ContentType.kt) and the corresponding viewer under `ui/detail/formater/`. Avoid wildcard MIME entries that match every string via `String.contains`.
 - Never introduce dependencies that are not already in [`gradle/libs.versions.toml`](gradle/libs.versions.toml); add them there first with a versioned alias.
+- When updating dependencies, also update the versions in the docs: Acknowledgments badges in `README.md` and `docs/docs/contributing.md`, the tech stack in §1 of this file, and any other `*.md` mention.
 - Use `./gradlew jvmTest` for fast feedback. Full `check` is required for ABI, lint and all-target test runs.
 - Don't commit changes to `kotlin-js-store/`, `build/`, `*.iml`, or local `local.properties`.
 

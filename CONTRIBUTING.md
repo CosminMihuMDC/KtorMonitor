@@ -143,6 +143,8 @@ For **iOS**, open `sample/ktor/iosApp/iosApp.xcodeproj` in Xcode and run from th
 Do **not** introduce a dependency that is not already in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).  
 Add it there first with a versioned alias, then reference `libs.<alias>` in the relevant `build.gradle.kts`.
 
+> **Note:** whenever dependency versions change in `gradle/libs.versions.toml`, also update every place the versions are mentioned in the docs: the badges in `README.md` and `docs/docs/contributing.md`, the tech stack in `AGENTS.md`, and any other `*.md` files that reference them.
+
 ### Database / Room
 
 The schema lives in the Room entity [`Call.kt`](core/library/src/commonMain/kotlin/ro/cosminmihu/ktor/monitor/db/Call.kt) and `LibraryDatabase`.
